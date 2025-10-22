@@ -1,0 +1,56 @@
+body {
+  background-color: #050210;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Glavni krug */
+.circle {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #fb5dad, #55fb9f, #b97aff);
+  animation: rotate 1.5s linear infinite;
+  filter: drop-shadow(0 0 20px #fb5dad)
+          drop-shadow(0 0 40px #55fb9f)
+          drop-shadow(0 0 60px #b97aff);
+}
+
+/* Pseudoelement za unutrašnji krug (tamni centar) */
+.circle::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  background-color: #050210;
+  border-radius: 50%;
+}
+
+/* Pseudoelement za "glow" efekat – spoljašnji sloj */
+.circle::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #fb5dad, #55fb9f, #b97aff);
+  filter: blur(30px);
+  opacity: 0.7;
+}
+
+/* Animacija rotacije gradijenta */
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
