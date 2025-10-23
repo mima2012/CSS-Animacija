@@ -19,7 +19,7 @@ body {
           drop-shadow(0 0 60px #b97aff);
 }
 
-/* Pseudoelement za unutrašnji krug (tamni centar) */
+/* Tamni unutrašnji krug – sada pulsira */
 .circle::before {
   content: "";
   position: absolute;
@@ -29,9 +29,10 @@ body {
   bottom: 15px;
   background-color: #050210;
   border-radius: 50%;
+  animation: pulse 2.5s ease-in-out infinite;
 }
 
-/* Pseudoelement za "glow" efekat – spoljašnji sloj */
+/* Glow efekat – spoljašnji sloj */
 .circle::after {
   content: "";
   position: absolute;
@@ -52,5 +53,21 @@ body {
   }
   100% {
     transform: rotate(360deg);
+  }
+}
+
+/* Animacija pulsiranja unutrašnjeg kruga */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 10px #050210;
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #100520;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px #050210;
   }
 }
